@@ -1,10 +1,77 @@
 <!doctype html>
-<html lang="uk">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Наше меню</title>
-<body style="font-family:system-ui;background:#faf7f0;text-align:center;padding:40px">
-  <h1>🥯 Наше меню</h1>
-  <p>Працює!</p>
-</body>
-</html>
+<style>
+:root{--bg:#faf7f0;--card:#fff;--tx:#1f2a22;--mu:#667066;--ac:#2f7d4f;--ln:#e3ddd0;--bad:#b4532a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141815;--card:#1e2420;--tx:#e8ede8;--mu:#9aa59c;--ac:#6cc28e;--ln:#313a33;--bad:#e8956a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141815;--card:#1e2420;--tx:#e8ede8;--mu:#9aa59c;--ac:#6cc28e;--ln:#313a33;--bad:#e8956a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px}nav{display:flex;gap:6px;margin-bottom:10px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:7px;max-width:100%}
+nav button{flex:1}nav .on{background:var(--ac);color:var(--bg)}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
+.r{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0}.r>span:first-child{flex:1}
+select.w,textarea{width:100%}input[type=number]{width:80px}small{color:var(--mu)}.bad{color:var(--bad)}h3{margin:0 0 6px}
+
+:root:not(#x){--ac:#2f7d4f}
+body{padding-bottom:90px}
+header{background:linear-gradient(135deg,#2f7d4f,#e0913f);color:#fff;padding:22px 18px;border-radius:0 0 24px 24px;text-align:center}
+header h1{margin:0;font-size:26px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--card);border-top:1px solid var(--ln);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;font-size:13px;border-radius:14px}
+.c{border-radius:18px;box-shadow:0 4px 14px #0000000f;padding:14px}
+h3{font-size:18px}
+.pic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;background:var(--bg);border-radius:14px}
+.meal{display:flex;gap:10px;align-items:center;margin:8px 0}.meal div{flex:1;min-width:0}
+</style></head><body><header><h1>🥯 Наше меню</h1></header><main><nav id="nav"></nav><small id="st">Завантаження…</small><div id="v"></div></main>
+<script>
+const D=(n,t,k,p,i)=>({n,t,k,p,i});
+let S={
+dishes:[
+D("Вівсянка з бананом і йогуртом","b",480,22,"вівсянка 70, банан шт 1, йогурт грецький 150"),
+D("Омлет з сиром і хлібом","b",460,30,"яйця шт 3, сир жовтий 30, хліб 60, помідори 100"),
+D("Сирники","b",500,35,"сир білий 200, яйця шт 1, борошно 30, йогурт грецький 50"),
+D("Плов з куркою","m",650,38,"рис 80, куряче стегно 170, морква 80, цибуля 50, олія 10"),
+D("Паста з грибами, вершками й куркою","m",700,40,"макарони 90, печериці 120, вершки 70, куряче філе 120"),
+D("Жульєн з картоплею","m",620,38,"куряче філе 140, печериці 120, вершки 60, сир жовтий 25, картопля 200"),
+D("Рис теріякі з куркою та овочами","m",620,42,"рис 80, куряче філе 160, овочі заморожені 200, соус теріякі 30"),
+D("Кіш з куркою та броколі","m",680,35,"борошно 60, масло 25, яйця шт 1, куряче філе 100, броколі 100, вершки 50"),
+D("Ніжки в аерогрилі з картоплею","m",680,42,"куряче стегно 250, картопля 300, огірки 100, олія 8"),
+D("Котлети з картоплею","m",700,36,"фарш 150, картопля 300, яйця шт 0.5, капуста 120, олія 10"),
+D("Відбивні з картоплею та салатом","m",650,45,"свинина 170, картопля 250, яйця шт 0.5, помідори 100, олія 10"),
+D("Бейгл/булочка з крем-сиром, шинкою, беконом і омлетом + кава/чай","b",650,32,"бейгл шт 1, крем-сир 30, шинка 40, бекон 25, яйця шт 1, сир жовтий 20, помідори 80, кава 5, чай шт 0.7"),
+D("Лаваш з крем-сиром, шинкою, омлетом і сиром + кава/чай","b",620,36,"лаваш шт 1, крем-сир 30, шинка 50, яйця шт 2, сир жовтий 30, помідори 80, кава 5, чай шт 0.7")],
+menu:[[11,3,4],[12,3,4],[11,6,8],[12,6,8],[1,9,5],[11,9,5],[2,10,7]],
+prices:{"вівсянка":7,"банан":1.2,"йогурт грецький":16,"яйця":1.1,"сир жовтий":35,"хліб":10,"помідори":14,"сир білий":20,"борошно":3.5,"рис":6,"куряче стегно":15,"морква":3.5,"цибуля":3.5,"олія":8,"макарони":8,"печериці":15,"вершки":18,"куряче філе":25,"картопля":3,"овочі заморожені":10,"соус теріякі":30,"масло":35,"броколі":14,"огірки":12,"фарш":26,"капуста":4,"свинина":24,"бейгл":2,"лаваш":1.8,"крем-сир":30,"шинка":38,"бекон":40,"кава":80,"чай":0.25},
+people:[{n:"Він",m:1,a:30,h:175,w:70,x:1.55,d:300,pr:1.8},{n:"Вона",m:0,a:30,h:170,w:60,x:1.3,d:-250,pr:1.7}],
+have:{},spent:{list:[]},budget:{v:1200}};
+const pic=n=>[["Бейгл","🥯"],["Лаваш","🌯"],["Вівсянка","🥣"],["Омлет","🍳"],["Сирники","🥞"],["Плов","🍛"],["Паста","🍝"],["Жульєн","🍄"],["Рис","🍚"],["Кіш","🥧"],["Ніжки","🍗"],["Котлети","🧆"],["Відбивні","🥩"]].find(x=>n.includes(x[0]))?.[1]||"🍽️";
+let tab=0,db=null,ready=false;
+const $=id=>document.getElementById(id);
+const E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function save(k){if(!ready)return;try{if(db)await db.doc("app/"+k).set({v:S[k]});else localStorage.setItem("menu-"+k,JSON.stringify(S[k]))}catch(e){$("st").textContent="⚠️ Не вдалося зберегти"}}
+const goal=p=>{const k=Math.round((10*p.w+6.25*p.h-5*p.a+(p.m?5:-161))*p.x+p.d);return{k,p:Math.round(p.w*p.pr)}};
+const day=d=>d.map(i=>S.dishes[i]).reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p}),{k:0,p:0});
+function shop(){const o={};S.menu.forEach(d=>{const f=S.people.reduce((a,p)=>a+goal(p).k/day(d).k,0);
+d.forEach(i=>S.dishes[i].i.split(",").forEach(s=>{const m=s.trim().match(/^(.+?)( шт)? ([\d.]+)$/);if(!m)return;const n=m[1];o[n]=o[n]||{q:0,pc:!!m[2]};o[n].q+=m[3]*f}))});return o}
+const cost=(n,x)=>(S.prices[n]||0)*(x.pc?Math.ceil(x.q):x.q/1000);
+function render(){
+$("nav").innerHTML=["📅<br>Меню","🛒<br>Покупки","🍲<br>Страви","👫<br>Ми"].map((n,i)=>`<button class="${i==tab?"on":""}" onclick="tab=${i};render()">${n}</button>`).join("");
+let h="";
+if(tab==0)h=S.menu.map((d,j)=>{const t=day(d);return`<div class="c"><h3>${["Понеділок","Вівторок","Середа","Четвер","П’ятниця","Субота","Неділя"][j]}</h3>`+d.map((v,m)=>`<div class="meal"><span class="pic">${pic(S.dishes[v].n)}</span><div><small>${["Сніданок","Обід","Вечеря"][m]}</small><select class="w" onchange="S.menu[${j}][${m}]=+this.value;save('menu');render()">${S.dishes.map((x,i)=>(x.t=="b")==(m==0)?`<option value="${i}" ${i==v?"selected":""}>${E(x.n)}</option>`:"").join("")}</select></div></div>`).join("")+S.people.map(p=>{const g=goal(p),f=g.k/t.k,pr=Math.round(t.p*f);return`<div class="r"><span>${E(p.n)}: порція ×${f.toFixed(2)}, ${g.k} ккал</span><span class="${pr<g.p*.9?"bad":""}">білок ${pr}/${g.p} г</span></div>`}).join("")+`</div>`}).join("");
+if(tab==1){const o=shop();let all=0,buy=0;const rows=Object.keys(o).sort().map(n=>{const x=o[n],c=cost(n,x);all+=c;if(!S.have[n])buy+=c;return`<div class="r"><span><label><input type="checkbox" ${S.have[n]?"checked":""} data-n="${E(n)}" onchange="S.have[this.dataset.n]=this.checked;save('have');render()"> ${E(n)}</label><br><small>${x.pc?Math.ceil(x.q)+" шт":Math.round(x.q)+" г/мл"} · ≈${c.toFixed(1)} zł</small></span><input type="number" step="0.1" value="${+S.prices[n]||0}" data-n="${E(n)}" onchange="S.prices[this.dataset.n]=+this.value;save('prices');render()"><small>${x.pc?"zł/шт":"zł/кг"}</small></div>`}).join("");
+const week=S.budget.v*7/30,sp=S.spent.list.reduce((a,b)=>a+b,0);
+h=`<div class="c"><h3>Тиждень ≈ ${all.toFixed(0)} zł</h3><div class="${all>week?"bad":""}">Ліміт на тиждень: ${week.toFixed(0)} zł</div><div>Докупити: ${buy.toFixed(0)} zł</div></div><div class="c"><small>☑ — є вдома або вже купили</small>${rows}<button onclick="S.have={};save('have');render()">Зняти всі галочки</button></div><div class="c"><h3>Витрати за місяць: ${sp.toFixed(2)} з ${+S.budget.v} zł</h3><div class="r"><span>Сума чека</span><input type="number" id="chk"><button onclick="const v=+$('chk').value;if(v){S.spent.list.push(v);save('spent');render()}">Додати</button></div><button onclick="S.spent.list.pop();save('spent');render()">Прибрати останній</button> <button onclick="S.spent.list=[];save('spent');render()">Новий місяць</button></div>`}
+if(tab==2)h=`<div class="c"><small>КБЖУ орієнтовні, на 1 стандартну порцію. Продукти: «назва грами» або «назва шт кількість», через кому.</small></div>`+S.dishes.map((x,i)=>form(x,i)).join("")+form({n:"",t:"m",k:600,p:35,i:""},S.dishes.length);
+if(tab==3)h=S.people.map((p,i)=>`<div class="c"><h3>${E(p.n)}</h3>${[["a","Вік"],["h","Зріст, см"],["w","Вага, кг"],["x","Коеф. активності"],["d","± ккал до норми"],["pr","Білок, г на кг"]].map(([k,l])=>`<div class="r"><span>${l}</span><input type="number" step="any" value="${+p[k]}" onchange="S.people[${i}].${k}=+this.value;save('people');render()"></div>`).join("")}</div>`).join("")+`<div class="c"><div class="r"><span>Бюджет на місяць, zł</span><input type="number" value="${+S.budget.v}" onchange="S.budget.v=+this.value;save('budget');render()"></div></div>`;
+$("v").innerHTML=h}
+function form(x,i){return`<details class="c"><summary>${x.n?pic(x.n)+" "+E(x.n):"➕ Нова страва"}</summary><div class="r"><span>Назва</span><input id="n${i}" value="${E(x.n)}"></div><div class="r"><span>Тип</span><select id="t${i}"><option value="m">обід/вечеря</option><option value="b" ${x.t=="b"?"selected":""}>сніданок</option></select></div><div class="r"><span>Ккал</span><input type="number" id="k${i}" value="${+x.k}"></div><div class="r"><span>Білок, г</span><input type="number" id="p${i}" value="${+x.p}"></div><textarea id="i${i}" rows="3">${E(x.i)}</textarea><button onclick="keep(${i})">Зберегти</button></details>`}
+function keep(i){const g=k=>$(k+i).value,o=D(g("n").trim(),g("t"),+g("k"),+g("p"),g("i"));if(!o.n||!(o.k>0))return;S.dishes[i]=o;save("dishes");render()}
+(async()=>{const keys=["dishes","menu","prices","people","have","spent","budget"];
+try{db=window.claude?await claude.use("db"):null}catch(e){}
+if(db){const got=new Set;keys.forEach(k=>db.doc("app/"+k).onSnapshot(s=>{if(s.exists)S[k]=JSON.parse(JSON.stringify(s.data().v));got.add(k);if(got.size==keys.length){ready=true;$("st").textContent="Спільні дані";}
+if(!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))render()},()=>$("st").textContent="⚠️ Дані не завантажились"))}
+else{keys.forEach(k=>{try{const v=localStorage.getItem("menu-"+k);if(v)S[k]=JSON.parse(v)}catch(e){}});ready=true;$("st").textContent="Зберігається лише на цьому пристрої";render()}})();
+render();
+</script></body></html>
